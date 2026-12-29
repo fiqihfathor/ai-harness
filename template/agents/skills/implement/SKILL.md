@@ -20,6 +20,10 @@ Execute the approved plan: the user's request/target, if given in the invocation
    directly and proceed without demanding a plan file. Everything else in
    this skill (verification gate, doc-impact check, surgical changes)
    applies unchanged.
+   **Resuming:** if the plan's Status is `In progress`, continue from the
+   first unticked step. First compare the plan with `git status` and
+   `git log`, and re-run the last ticked step's checkpoint — the code may have
+   moved since. Report any mismatch before continuing.
 2. **Check for TDD before starting.** Read `docs/constitution.md`. If it
    specifies TDD (or the user has otherwise asked for it this session),
    invoke the `tdd` skill and follow its red-green-refactor loop for each
@@ -36,6 +40,12 @@ Execute the approved plan: the user's request/target, if given in the invocation
    test/command — don't just assert it). When a checkpoint involves running
    the test suite, delegate to your harness's subagent mechanism if available (on Claude
    Code: the `test-runner` subagent; otherwise run tests directly) to keep verbose test output manageable; treat its pass/fail report as the verification.
+   **Record progress as you go.** Set the plan's Status to `In progress`
+   when you start. As soon as a checkpoint is met — not at the end — tick that
+   step (`- [x]`) and add one line under "Progress notes": step, command,
+   result. Note deviations and dead ends there too. A session can end at any
+   moment; the plan file must already say where things stand. (Older plan
+   without checkboxes: just add the notes section.)
 4. Keep changes surgical: modify only what's necessary, match existing style,
    don't refactor unrelated code (see the context file's principles — `AGENTS.md` or equivalent).
 5. If something doesn't match expectations mid-step, stop and report it

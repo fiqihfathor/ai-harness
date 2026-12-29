@@ -33,6 +33,13 @@ brainstorm ──► plan ──► implement ──► review
   spec (placeholders, contradictions, scope, ambiguity) and asks you to
   confirm the actual file before handing off — not just conversational
   approval.
+- **Work that survives a session**: `implement` ticks steps and records
+  evidence in the plan file as it goes, so any session or agent can resume.
+  `handoff` captures the rest — decisions, dead ends, next step — in a
+  gitignored `.handoff/` file.
+- **A feedback loop**: `review` covers the whole branch and checks it against
+  the spec, `receive-review` verifies comments before acting on them, and
+  `retro` turns repeated mistakes into checks.
 - **A `setup` interview skill** that generates project-specific docs from
   templates: overview, tech stack, architecture (with Mermaid C4 diagrams),
   dev guide, runbook, constitution, and a seed ADR — and asks whether the
@@ -50,7 +57,9 @@ brainstorm ──► plan ──► implement ──► review
 ### Claude Code extras (`.claude/`)
 
 - Slash-command UX: `/brainstorm` `/plan` `/implement` `/review` `/diagnose`
-  `/update-docs` `/setup` `/new-skill`.
+  `/update-docs` `/setup` `/new-skill` `/commit` `/pr-draft` `/handoff`
+  `/receive-review` `/retro` `/ask-harness` — generated from `agents/skills/`,
+  so the logic is identical on every agent.
 - Agent-engine hooks: deterministic safety floor (secret-scan,
   destructive-bash guard) firing on every tool call, plus workflow nudges.
 - Two subagents: a read-only `code-reviewer`, and a `test-runner` that runs
@@ -135,6 +144,17 @@ format, setup nudge, ADR nudge.
 ## Extending
 
 Run the `new-skill` skill (Claude Code: `/new-skill`) to add a new
-command, skill, agent, or hook following this harness's conventions. CI
-validates every `SKILL.md`'s frontmatter and that the `ask-harness` router
-mentions every portable skill.
+command, skill, agent, or hook following this harness's conventions.
+
+Working on this repo: `template/agents/skills/` is the source of truth. After
+editing a skill, run `scripts/sync-claude-skills.sh` to regenerate
+`template/.claude/skills/`. After editing a hook, run `tests/hooks-test.sh`.
+
+Upgrading a project installed earlier: re-run `harness-init.sh --force`
+(originals are kept as `*.bak`), restore your filled-in `AGENTS.md` and
+`CLAUDE.md` from their `.bak`, then delete the six old harness files in
+`.claude/commands/` (`brainstorm`, `diagnose`, `implement`, `plan`, `review`,
+`update-docs`), which are replaced by `.claude/skills/`.
+
+CI runs both checks, and validates every `SKILL.md`'s frontmatter and that
+the `ask-harness` router mentions every portable skill.

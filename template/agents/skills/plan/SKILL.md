@@ -31,10 +31,10 @@ Turn the approved design into an implementation plan: the user's request/target,
    actually run them concurrently. Be conservative: if there's any doubt
    about shared state, mark it dependent. Most steps in a typical single-repo
    feature are *not* independent even when they look unrelated at a glance.
-5. Call out which steps touch `docs/architecture.md`, `docs/tech-stack.md`, or
+6. Call out which steps touch `docs/architecture.md`, `docs/tech-stack.md`, or
    `docs/runbook.md` so the `implement` skill's doc-impact check has a head start.
-6. Present the plan and get explicit approval.
-7. **Persist the approved plan.** Write it to `docs/plans/YYYY-MM-DD-<topic>.md`
+7. Present the plan and get explicit approval.
+8. **Persist the approved plan.** Write it to `docs/plans/YYYY-MM-DD-<topic>.md`
    (same date/topic slug as the matching spec, so the pair is easy to find),
    so it survives compaction or a new session:
 
@@ -47,8 +47,12 @@ Turn the approved design into an implementation plan: the user's request/target,
 
    ## Steps
 
-   1. <step> — checkpoint: <how to verify> — independent: yes/no — blast radius: <safe|flagged + rollback>
-   2. ...
+   - [ ] 1. <step> — checkpoint: <how to verify> — independent: yes/no — blast radius: <safe|flagged + rollback>
+   - [ ] 2. ...
+
+   ## Progress notes
+
+   (added by `implement`: evidence per step, deviations, dead ends)
 
    ## Parallelizable steps
 

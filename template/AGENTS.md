@@ -33,7 +33,8 @@ proposing a design; the `implement` and `update-docs` skills keep them current.
 `docs/specs/` and `docs/plans/` are a different category: per-task design and
 plan records written by the `brainstorm` and `plan` skills, not part of this standing
 record. Their relevance fades once implemented — they're an archive, not
-something the `update-docs` skill keeps current.
+something the `update-docs` skill keeps current. A plan with Status `In progress`
+is unfinished work: `implement` resumes it from the first unticked step.
 
 ## Harness layout
 
@@ -69,7 +70,7 @@ Skills to run in order for features/changes:
 1. `brainstorm` — explore a new idea or problem into an approved design, persisted to `docs/specs/`
 2. `plan` — turn an approved design into a step-by-step implementation plan, persisted to `docs/plans/`
 3. `implement` — execute the plan (TDD if `docs/constitution.md` says so), with a doc-impact check at the end
-4. `review` — review the current diff for bugs and quality issues
+4. `review` — review the branch for bugs, spec and constitution compliance
 
 For bugs:
 - `diagnose` — structured debugging loop for an existing bug
@@ -103,8 +104,11 @@ survive across sessions, not for tasks finished in one sitting.
 On demand:
 - `commit` — recommend atomic, ordered add+commit commands from the working tree (output only)
 - `pr-draft` — recommend a PR title/description; template adapts to the target branch
+- `receive-review` — verify review comments, then fix them or push back with evidence
+- `handoff` — write a short file so another session, agent, or person can continue
+- `retro` — turn mistakes from a session into checks, rules, or docs
 - `update-docs` — reconcile `docs/` with the current codebase on demand
 - `setup` — (re-)run the project docs interview
 - `new-skill` — add a new skill/command/agent/hook consistent with this harness's conventions
 
-*(Note: On Claude Code, these workflow steps correspond to the `/brainstorm`, `/plan`, `/implement`, `/review`, `/diagnose`, `/update-docs`, `/setup`, and `/new-skill` slash commands).*
+*(Note: On Claude Code, each skill above is also a slash command of the same name, loaded from `.claude/skills/`).*

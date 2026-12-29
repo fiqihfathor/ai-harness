@@ -26,7 +26,7 @@ new idea / vague feature request
         │          with a doc-impact check and a verification gate (no
         │          "done" without an evidence run this turn)
         ▼
-     review ─────► reviews the current diff for bugs/quality; reports
+     review ─────► reviews the whole branch against spec + rules; reports
                    findings by severity before merging anything
 ```
 
@@ -57,6 +57,13 @@ Off the main line:
   before finishing any feature line.
 - **uncommitted changes need structure** → `commit` (recommend atomic,
   ordered add+commit commands — output only, no execution).
+- **review comments came in** → `receive-review` (verify each point, then
+  fix or push back with evidence).
+- **work must continue in another session, agent, or machine** → `handoff`
+  (short file in `.handoff/`). To resume: read that file, or run `implement`
+  on a plan whose Status is `In progress`.
+- **something went wrong, or the same correction keeps coming up** → `retro`
+  (turn it into a check, rule, or doc).
 - **about to open a PR, need title/description** → `pr-draft`
   (recommend PR text; template adapts to target branch — feature-focus
   for main/master, summary+module-changes for dev/uat).
@@ -71,8 +78,7 @@ Off the main line:
    sessions — if the user mentions prior work, check those folders
    before routing to `brainstorm` again.
 4. On harnesses with slash-command UX, the same flows may exist as commands
-   (/brainstorm, /plan, /implement, /review, /diagnose, /update-docs,
-   /setup); prefer whichever invocation style the user used.
+   (`/brainstorm`, `/plan`, and so on); prefer whichever invocation style the user used.
 
 ## Response format
 

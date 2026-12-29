@@ -1,16 +1,38 @@
 ---
 name: review
-description: Use when reviewing the current git diff for bugs, security issues, and simplifications
+description: Use when reviewing the current branch or git diff for bugs, spec and constitution compliance, security issues, and simplifications
 ---
 
 # Review diff
 
 *On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
 
-Review the staged and unstaged changes (`git diff HEAD`). Report:
+## Scope
+
+Review what the user named (a commit, range, branch, or PR). Otherwise review
+everything this branch would merge — not only what is uncommitted:
+
+```sh
+base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD \
+  || git rev-parse -q --verify --abbrev-ref main \
+  || git rev-parse -q --verify --abbrev-ref master)
+git diff "$(git merge-base HEAD "$base")"   # committed + staged + unstaged
+git ls-files --others --exclude-standard    # untracked: read these too
+```
+
+On the base branch itself this shows only local changes. If the project merges
+into another branch (e.g. `dev`), use that as `base`. State the range you
+reviewed. If it is empty, say there is nothing to review — that is not "no
+issues found".
+
+## What to report
 
 - Correctness bugs
 - Security issues
+- **Spec compliance:** find the matching file in `docs/specs/` and
+  `docs/plans/` (by topic or branch name). Report what was asked for but is
+  missing, what was built but not asked for, and what differs. If there is no
+  spec, say so in one line and move on.
 - **Constitution compliance:** check the diff against `docs/constitution.md`
   (if present) — a change that is bug-free but breaks a stated project rule
   is a finding, not a style nit. Conflicts with an ADR count too.
