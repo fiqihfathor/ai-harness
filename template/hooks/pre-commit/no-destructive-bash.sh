@@ -3,87 +3,69 @@
 #
 # What it does:
 #   Scans staged changes in shell scripts (*.sh) for dangerous pattern additions:
-#     - rm -rf /
-#     - Fork bomb :(){ :|:& };:
-#     - Pipe to shell (curl | sh, wget | bash)
-#     - Disk overwrite (dd of=/dev/sda, > /dev/sd)
-#     - Global permissions (chmod -R 777 /)
+#     - recursive rm of / or home (rm -rf /tmp/x is fine)
+#     - fork bombs
+#     - curl/wget piped into a shell (piping into sha256sum is fine)
+#     - raw disk overwrite
+#     - chmod -R 777 on /
+#   Comment lines are ignored, and so are the harness's own two guard scripts,
+#   which necessarily contain the patterns they look for.
 #   Blocks commit with exit code 1 if dangerous additions are found.
 #
-# How to test manually:
-#   1. Stage a .sh file containing a dangerous command:
-#      echo "rm -rf /" > test_danger.sh && git add test_danger.sh
-#   2. Run this script directly:
-#      ./template/hooks/pre-commit/no-destructive-bash.sh
-#   3. Confirm it outputs an explanation and exits with code 1.
-#   4. Clean up: git rm -f test_danger.sh
+# Tests: tests/hooks-test.sh in the ai-harness repo.
 set -euo pipefail
 
+PATHS=(
+  '*.sh'
+  ':(top,exclude)hooks/pre-commit/no-destructive-bash.sh'
+  ':(top,exclude).claude/hooks/block-dangerous-bash.sh'
+)
+
 # Fast check: if no staged .sh files exist, exit immediately
-sh_files=$(git diff --cached --name-only --diff-filter=ACM -- '*.sh' 2>/dev/null || true)
-if [[ -z "$sh_files" ]]; then
+if [[ -z "$(git diff --cached --name-only --diff-filter=ACMR -- "${PATHS[@]}")" ]]; then
   exit 0
 fi
 
+S='[[:space:]]'
+END="([[:space:];&|)\"']|\$)"
+re_comment="^$S*#"
+re_rm="(^|[^[:alnum:]_-])rm$S+(-[^[:space:]]+$S+)*(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)$S+(-[^[:space:]]+$S+)*[\"']?(/|/\\*|~/?|~/\\*|\\\$HOME/?|\\\$HOME/\\*|\\\$\\{HOME\\}/?|\\\$\\{HOME\\}/\\*)$END"
+re_pipe="(curl|wget)$S[^;]*\\|$S*(sudo$S+)?([^[:space:]]*/)?(ba|z|da|k)?sh$END"
+re_disk='(of=|>[[:space:]]*)/dev/(sd|hd|vd|xvd|nvme|disk|mmcblk)'
+re_chmod="chmod$S+(-R|--recursive)$S+0?777$S+/$END"
+
 found=0
-cur_file=""
-cur_line=0
-
-check_pattern() {
-  local line="$1"
-  local file="$2"
-  local lineno="$3"
-
-  # Pattern 1: rm -rf /
-  if echo "$line" | grep -Eq 'rm[[:space:]]+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*[[:space:]]+(/|[[:space:]]*$)'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (recursive force-delete of /) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 2: Fork bomb :(){ :|:& };:
-  elif echo "$line" | grep -Fq ':(){ :|:& };:'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (fork bomb) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 3: curl | sh / bash
-  elif echo "$line" | grep -Eq 'curl.*\|.*(ba)?sh'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (unvetted remote script execution via curl | sh) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 4: wget | sh / bash
-  elif echo "$line" | grep -Eq 'wget.*\|.*(ba)?sh'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (unvetted remote script execution via wget | bash) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 5: dd of=/dev/sda
-  elif echo "$line" | grep -Eq 'dd.*of=/dev/sd'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (raw disk overwrite via dd) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 6: chmod -R 777 /
-  elif echo "$line" | grep -Eq 'chmod.*-R.*777.*/'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (global world-writable chmod -R 777 /) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  # Pattern 7: > /dev/sd
-  elif echo "$line" | grep -Eq '>[[:space:]]*/dev/sd'; then
-    echo "ERROR [no-destructive-bash]: Dangerous command (direct write to disk device > /dev/sd) in $file:$lineno" >&2
-    echo "  Line: $line" >&2
-    found=1
-  fi
+report() {
+  echo "ERROR [no-destructive-bash]: Dangerous command ($1) in $cur_file:$cur_line" >&2
+  echo "  Line: $content" >&2
+  found=1
 }
 
-# Detailed inspection of added lines in .sh files
+cur_file=""
+cur_line=0
 while IFS= read -r line; do
   if [[ "$line" =~ ^diff\ --git\ a/.*[[:space:]]b/(.*)$ ]]; then
     cur_file="${BASH_REMATCH[1]}"
   elif [[ "$line" =~ ^@@\ -[0-9]+(,[0-9]+)?\ \+([0-9]+) ]]; then
     cur_line="${BASH_REMATCH[2]}"
-  elif [[ "$line" =~ ^\+ && ! "$line" =~ ^\+\+\+ ]]; then
+  elif [[ "$line" =~ ^\+ && ! "$line" =~ ^\+\+\+\  ]]; then
     content="${line#+}"
-    check_pattern "$content" "$cur_file" "$cur_line"
+    if [[ "$content" =~ $re_comment ]]; then
+      :
+    elif [[ "$content" =~ $re_rm ]]; then
+      report "recursive delete of / or home"
+    elif [[ "$content" == *':(){ :|:& };:'* ]]; then
+      report "fork bomb"
+    elif [[ "$content" =~ $re_pipe ]]; then
+      report "piping a download straight into a shell"
+    elif [[ "$content" =~ $re_disk ]]; then
+      report "raw disk overwrite"
+    elif [[ "$content" =~ $re_chmod ]]; then
+      report "world-writable permissions on /"
+    fi
     cur_line=$((cur_line + 1))
   fi
-done < <(git diff --cached -U0 --no-color -- '*.sh')
+done < <(git diff --cached -U0 --no-color -- "${PATHS[@]}")
 
 if [[ "$found" -ne 0 ]]; then
   echo "" >&2

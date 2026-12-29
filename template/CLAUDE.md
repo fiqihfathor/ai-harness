@@ -63,7 +63,12 @@ These apply to all work in this project, not just a single task.
   persisted to `docs/plans/`
 - `/implement` — execute the plan (TDD if `docs/constitution.md` says so),
   with a doc-impact check at the end
-- `/review` — review the current diff for bugs and quality issues
+- `/review` — review the branch for bugs, spec and constitution compliance
+- `/receive-review` — verify review comments, then fix them or push back with evidence
+- `/handoff` — write a short file so another session, agent, or person can continue
+- `/retro` — turn mistakes from a session into checks, rules, or docs
+- `/commit-draft`, `/pr-draft` — recommend commits or PR text (output only)
+- `/ask-harness` — unsure which skill fits? ask this one
 - `/diagnose` — structured debugging loop for an existing bug
 - `/update-docs` — reconcile `docs/` with the current codebase on demand
 - `/setup` — (re-)run the project docs interview

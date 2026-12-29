@@ -4,7 +4,7 @@
 # Usage:
 #   ./harness-init.sh [TARGET_DIR] [--force] [--merge] [--dry-run]
 #
-# Copies CLAUDE.md, AGENTS.md, .claude/, and agents/ from this repo's template/ into TARGET_DIR
+# Copies CLAUDE.md, AGENTS.md, .claude/, .agents/, and hooks/ from this repo's template/ into TARGET_DIR
 # (default: current directory). Never overwrites existing files unless
 # --force is given (in which case the original is backed up to *.bak first),
 # or --merge is given (appends template content to existing CLAUDE.md/AGENTS.md).
@@ -17,7 +17,7 @@ usage() {
   cat <<'EOF'
 Usage: harness-init.sh [TARGET_DIR] [--force] [--merge] [--dry-run]
 
-Copies the ai-harness template (CLAUDE.md, AGENTS.md, .claude/, agents/) into TARGET_DIR.
+Copies the ai-harness template (CLAUDE.md, AGENTS.md, .claude/, .agents/, hooks/) into TARGET_DIR.
 
   TARGET_DIR    Directory to initialize (default: current directory)
   --force       Overwrite existing files (backs up the original to *.bak first)
@@ -175,5 +175,5 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
   echo "Harness layers initialized:"
   echo "  - Portable git hooks: run 'hooks/install.sh' to add git-level enforcement for ANY agent"
   echo "  - Claude Code users additionally get .claude/hooks automatically (hooks, subagents, slash commands)"
-  echo "  - Any-agent users point their agent at agents/skills/ (per-project) or copy to their global skills dir"
+  echo "  - Other agents: skills are in .agents/skills/; if yours does not pick them up there, copy them to its skills dir"
 fi
