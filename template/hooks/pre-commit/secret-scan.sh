@@ -8,17 +8,12 @@
 #     - Generic api_key= / sk- assignments with 20+ character values
 #   Blocks commit with exit code 1 if secrets are found, listing file:line.
 #
-# How to test manually:
-#   1. Stage a file containing a test secret:
-#      echo "AKIAIOSFODNN7EXAMPLE" > test_secret.txt && git add test_secret.txt
-#   2. Run this script directly:
-#      ./template/hooks/pre-commit/secret-scan.sh
-#   3. Confirm it outputs an error with file:line and exits with code 1.
-#   4. Clean up: git rm -f test_secret.txt
+# Tests: tests/hooks-test.sh in the ai-harness repo. (No sample key here: this
+# file is itself committed into target projects and would trip the scan.)
 set -euo pipefail
 
 # Secret patterns (grep -E)
-PATTERN='AKIA[0-9A-Z]{16}|gh[pou]_[A-Za-z0-9]{36}|(api_key|api-key|apikey|secret_key)[[:space:]]*[=:][[:space:]]*["'\'']?[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}'
+PATTERN='AKIA[0-9A-Z]{16}|gh[pou]_[A-Za-z0-9]{36}|(api_key|api-key|apikey|secret_key)[[:space:]]*[=:][[:space:]]*["'\'']?[A-Za-z0-9_-]{20,}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}'
 
 # Fast check: if no staged changes or grep doesn't hit, exit immediately
 if ! git diff --cached -U0 --no-color 2>/dev/null | grep -Eq "$PATTERN"; then
