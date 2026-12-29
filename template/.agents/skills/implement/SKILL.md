@@ -65,7 +65,7 @@ Execute the approved plan: the user's request/target, if given in the invocation
    report it explicitly as unfinished. This closes the loop between "the plan
    said" and "the run showed": they must agree before you claim completion.
 8. Once the plan is fully done and verified, update the plan file's
-   **Status** to `Done` and the matching spec's **Status** to `Implemented` —
+   **Status** to `Done` and the matching spec's **Status** (if any) to `Implemented` —
    otherwise they'd read as perpetually pending to anyone looking later.
 
 ## Verification gate

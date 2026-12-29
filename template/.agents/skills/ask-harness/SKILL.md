@@ -53,6 +53,8 @@ Off the main line:
   choice, small blast radius)** → go straight to `implement` with the
   task description — skip `brainstorm`/`plan`. See "Task sizing" in
   AGENTS.md for the full rule. The verification gate still applies.
+- **task is medium (goal and approach clear, several steps, no large blast
+  radius)** → start at `plan`. It records the goal itself; no spec needed.
 - **changes are on the diff, pre-merge** → `review` the current diff
   before finishing any feature line.
 - **uncommitted changes need structure** → `commit-draft` (recommend atomic,
@@ -70,8 +72,10 @@ Off the main line:
 
 ## Decision rules
 
-1. No approved spec → never `plan`. No approved plan → never `implement`.
-   Say what's missing and route to `brainstorm` / `plan` instead.
+1. Size the task first (AGENTS.md "Task sizing"): simple → `implement`,
+   medium → `plan`, large → `brainstorm`. For a large task, never `plan`
+   without an approved spec; for anything not simple, never `implement`
+   without an approved plan.
 2. The user's session goal is unclear between two skills → ask one
    question, then route. Do not guess twice.
 3. Specs and plans survive in `docs/specs/` and `docs/plans/` across

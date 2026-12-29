@@ -12,11 +12,14 @@
 # file is itself committed into target projects and would trip the scan.)
 set -euo pipefail
 
+# Set by hooks/ci/check-commits.sh to compare with a commit other than HEAD.
+BASE="${HARNESS_DIFF_BASE:-}"
+
 # Secret patterns (grep -E)
 PATTERN='AKIA[0-9A-Z]{16}|gh[pou]_[A-Za-z0-9]{36}|(api_key|api-key|apikey|secret_key)[[:space:]]*[=:][[:space:]]*["'\'']?[A-Za-z0-9_-]{20,}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}'
 
 # Fast check: if no staged changes or grep doesn't hit, exit immediately
-if ! git diff --cached -U0 --no-color 2>/dev/null | grep -Eq "$PATTERN"; then
+if ! git diff --cached ${BASE:+"$BASE"} -U0 --no-color 2>/dev/null | grep -Eq "$PATTERN"; then
   exit 0
 fi
 
@@ -39,7 +42,7 @@ while IFS= read -r line; do
     fi
     cur_line=$((cur_line + 1))
   fi
-done < <(git diff --cached -U0 --no-color)
+done < <(git diff --cached ${BASE:+"$BASE"} -U0 --no-color)
 
 if [[ "$found" -ne 0 ]]; then
   echo "" >&2

@@ -90,15 +90,22 @@ For such tasks, `implement` accepts the task description directly in place
 of a plan file; its verification gate still applies unchanged — evidence
 run before any "done" claim, always.
 
-**Still run the full flow when ANY hold:**
+**Start at `plan` (skip brainstorm) when ALL hold:**
+- you can state the goal and what "done" means without guessing
+- the approach is settled, or at most one question away
+- it takes several steps, but nothing on the full-flow list below applies
+
+`plan` then writes a short "Goal" section in place of a spec, and the user
+approves once: the plan.
+
+**Run the full flow when ANY hold:**
 - requirements are vague, or you find yourself guessing
 - there are ≥2 valid approaches with different consequences
-- it touches `docs/constitution.md`, an ADR, or architecture
-- multi-step dependencies or large blast radius
+- it changes `docs/constitution.md`, contradicts an ADR, or alters the architecture
+- large blast radius (migration, breaking API, deletion, auth change)
 
-Borderline (small feature with one design choice)? Ask the question
-directly in conversation, then proceed — artifacts are for work that must
-survive across sessions, not for tasks finished in one sitting.
+In doubt between two sizes, take the smaller one and move up as soon as a real
+design choice appears.
 
 On demand:
 - `commit-draft` — recommend atomic, ordered add+commit commands from the working tree (output only)
