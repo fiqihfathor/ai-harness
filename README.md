@@ -57,7 +57,7 @@ brainstorm ──► plan ──► implement ──► review
 ### Claude Code extras (`.claude/`)
 
 - Slash-command UX: `/brainstorm` `/plan` `/implement` `/review` `/diagnose`
-  `/update-docs` `/setup` `/new-skill` `/commit` `/pr-draft` `/handoff`
+  `/update-docs` `/setup` `/new-skill` `/commit-draft` `/pr-draft` `/handoff`
   `/receive-review` `/retro` `/ask-harness` — generated from `.agents/skills/`,
   so the logic is identical on every agent.
 - Agent-engine hooks: deterministic safety floor (secret-scan,
@@ -174,7 +174,7 @@ Upgrading a project installed earlier: re-run `harness-init.sh --force`
 `CLAUDE.md` from their `.bak`, then delete the six old harness files in
 `.claude/commands/` (`brainstorm`, `diagnose`, `implement`, `plan`, `review`,
 `update-docs`) and the old `agents/` folder. They are replaced by
-`.claude/skills/` and `.agents/`. Move any skills of your own first.
+`.claude/skills/` and `.agents/`. The `commit` skill is now `commit-draft`. Move any skills of your own first.
 
 CI runs both checks, and validates every `SKILL.md`'s frontmatter and that
 the `ask-harness` router mentions every portable skill.

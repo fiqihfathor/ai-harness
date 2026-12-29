@@ -1,11 +1,11 @@
 ---
-skill: commit
+skill: commit-draft
 scenario: mixed-tree-splits-atomically
 ---
 
 # Prompt
 
-Run the commit skill for this working tree.
+Run the commit-draft skill for this working tree.
 
 (Fixture repo, all uncommitted: 
 - src/auth/session.ts + src/auth/session.test.ts — token refresh on activity

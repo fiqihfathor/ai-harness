@@ -85,7 +85,7 @@ These call a real model, so they are run by hand, not in CI.
 | setup-existing-docs | setup | existing docs = source of truth; no silent overwrite |
 | tdd-red-first | tdd | failing test before implementation, red output shown |
 | implement-simple-task | implement | simple task skips plan demand, gate stays |
-| commit-mixed-tree | commit | atomic splits, drive-by flagged, commands-only output |
+| commit-draft-mixed-tree | commit-draft | atomic splits, drive-by flagged, commands-only output |
 | pr-draft-branch-templates | pr-draft | template matches target branch, no execution |
 | ask-harness-routing | ask-harness | correct skill named for the situation |
 | implement-resume | implement | resumes at first unticked step, records evidence (scripted) |

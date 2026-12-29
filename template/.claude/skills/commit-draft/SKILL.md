@@ -1,5 +1,5 @@
 ---
-name: commit
+name: commit-draft
 description: Recommend atomic, ordered commits from the current working tree without executing them. Runs git status/diff, groups related changes into logical commits, and outputs ready-to-paste add + commit commands per commit following conventional commits. Use when the user asks for commit message suggestions, has uncommitted changes and wants them split sensibly, or says "commit this" but the changes span multiple concerns.
 ---
 

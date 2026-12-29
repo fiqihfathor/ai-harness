@@ -101,7 +101,7 @@ directly in conversation, then proceed — artifacts are for work that must
 survive across sessions, not for tasks finished in one sitting.
 
 On demand:
-- `commit` — recommend atomic, ordered add+commit commands from the working tree (output only)
+- `commit-draft` — recommend atomic, ordered add+commit commands from the working tree (output only)
 - `pr-draft` — recommend a PR title/description; template adapts to the target branch
 - `receive-review` — verify review comments, then fix them or push back with evidence
 - `handoff` — write a short file so another session, agent, or person can continue

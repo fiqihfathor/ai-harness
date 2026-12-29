@@ -55,7 +55,7 @@ Off the main line:
   AGENTS.md for the full rule. The verification gate still applies.
 - **changes are on the diff, pre-merge** → `review` the current diff
   before finishing any feature line.
-- **uncommitted changes need structure** → `commit` (recommend atomic,
+- **uncommitted changes need structure** → `commit-draft` (recommend atomic,
   ordered add+commit commands — output only, no execution).
 - **review comments came in** → `receive-review` (verify each point, then
   fix or push back with evidence).
