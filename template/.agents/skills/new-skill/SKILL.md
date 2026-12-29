@@ -5,8 +5,6 @@ description: Help create a new command, skill, subagent, or hook for this projec
 
 # Extend the harness
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Generic skill-authoring knowledge (frontmatter format, how agents load
 files) is already well-covered by standard agent documentation. What this skill adds is
 specific to *this* harness: picking the right artifact type, and applying the
@@ -48,12 +46,10 @@ read-only or needs write/Bash access.
   e.g. the `init` skill keeps its bootstrap templates there). Keep SKILL.md
   the entry point; reference the other folders by relative path.
 - **If it writes code or runs commands and claims "done"/"fixed"/"passing":**
-  add a verification gate like the `implement` skill's — no claiming success without
-  having just run the evidence for it.
-- **If it does meaningful execution work:** consider the terse-narration +
-  safety-exception pattern from the `implement`/`review` skills (terse chatter, normal
-  language for security/irreversible/complex moments) — optional, not every
-  addition needs it.
+  add an evidence rule like the `implement` skill's — no claiming success without
+  having just run the check.
+- **Keep it short.** State each rule once. Leave out anything already in
+  `AGENTS.md`, and any line that wouldn't change what the agent does.
 - **If it touches `docs/`:** be doc-aware — read relevant docs first, always
   propose a diff and ask before writing, surface conflicts with
   `docs/constitution.md` or an ADR explicitly rather than overwriting.

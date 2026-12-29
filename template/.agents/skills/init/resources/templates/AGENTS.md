@@ -63,6 +63,10 @@ These apply to all work in this project, not just a single task.
    a verifiable way (a test passing, a command succeeding, an observable
    behavior) — not just "looks right." Use that to know when to stop.
 
+5. **Report results, briefly.** Say what was done and what the output showed,
+   not what you intend to do. Use full sentences for security warnings and
+   irreversible actions.
+
 ## Workflow
 
 Skills to run in order for features/changes:
@@ -76,19 +80,11 @@ For bugs:
 
 ### Task sizing — when to skip upstream steps
 
-The full flow exists for work that needs alignment (design decisions,
-trade-offs, blast radius). For simple tasks it is overhead that violates
-"Simplicity first." Route by size:
-
 **Go straight to `implement` (skip brainstorm + plan) when ALL hold:**
 - scope is already clear — the task fits in 1–2 sentences, no interview needed
 - touches one area of the code, no cross-module spread
 - no meaningful design choice or trade-off
 - small blast radius (not a migration, breaking API, deletion, auth change)
-
-For such tasks, `implement` accepts the task description directly in place
-of a plan file; its verification gate still applies unchanged — evidence
-run before any "done" claim, always.
 
 **Start at `plan` (skip brainstorm) when ALL hold:**
 - you can state the goal and what "done" means without guessing
@@ -104,6 +100,7 @@ approves once: the plan.
 - it changes `docs/constitution.md`, contradicts an ADR, or alters the architecture
 - large blast radius (migration, breaking API, deletion, auth change)
 
+Every size keeps the evidence rule: no "done" without a check run that turn.
 In doubt between two sizes, take the smaller one and move up as soon as a real
 design choice appears.
 

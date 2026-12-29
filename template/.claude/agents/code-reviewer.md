@@ -12,7 +12,7 @@ When reviewing code:
 
 - Identify correctness bugs and security vulnerabilities
 - Check for performance issues (e.g. N+1 queries, unnecessary work in hot paths)
-- Verify adherence to the project's conventions (check `CLAUDE.md` and
+- Verify adherence to the project's conventions (check `AGENTS.md` and
   `docs/constitution.md` if present)
 - Suggest specific, actionable improvements — cite `file:line`
 

@@ -5,8 +5,6 @@ description: Look back at a finished or troubled session and turn agent mistakes
 
 # Retro: fix the environment, not just the mistake
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Find what made the work slower or wrong, and propose the cheapest change that
 stops it from happening again. Default to the current session.
 

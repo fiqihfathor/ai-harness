@@ -5,8 +5,6 @@ description: Recommend atomic, ordered commits from the current working tree wit
 
 # Commit recommender
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Analyze the current working tree and OUTPUT recommended commands —
 never stage or commit anything yourself.
 
