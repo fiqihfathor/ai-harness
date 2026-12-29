@@ -39,7 +39,8 @@ source. `scripts/append-context-block.sh` handles idempotent marker appending;
      ```
      Exit message "already-merged" = done, skip silently.
    - Same logic for other context files the project uses (e.g. `CLAUDE.md`),
-     only if that agent context is wanted, or on explicit request.
+     only if that agent context is wanted, or on explicit request. The
+     `CLAUDE.md` template only imports `AGENTS.md`, so create that one too.
 
 4. **Docs scaffold**: create `docs/` entries ONLY for files that don't
    exist, copying from `resources/templates/docs/`. For every file that

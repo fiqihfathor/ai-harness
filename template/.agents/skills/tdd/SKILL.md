@@ -5,8 +5,6 @@ description: Red-green-refactor test-driven development loop. Use when implement
 
 # TDD: red-green-refactor
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 A disciplined loop for writing code with tests driving the design, not
 following it as an afterthought.
 
@@ -44,5 +42,5 @@ adjusting the design first.
   step 1 once a seam is established — the discipline is "test before fix,"
   not "test before anything."
 - This pairs with your harness's subagent mechanism if available (or running tests directly)
-  and with the verification gate in the `implement` skill — every "green" claim must be an
+  and with the evidence rule in the `implement` skill — every "green" claim must be an
   actual run, not an assumption.

@@ -5,8 +5,6 @@ description: Work through code review feedback by verifying each point before ch
 
 # Handle review feedback
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 A review comment is a claim to check, not an order to carry out.
 
 ## Process

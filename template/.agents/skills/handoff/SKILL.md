@@ -5,8 +5,6 @@ description: Write a short handoff file so a fresh session, another agent, or a 
 
 # Hand off work in flight
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Capture what exists only in this conversation, for a reader who has the repo
 but not the conversation. If the user said what the next session is for, write
 for that purpose.

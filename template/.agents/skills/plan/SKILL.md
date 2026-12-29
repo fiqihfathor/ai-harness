@@ -5,8 +5,6 @@ description: Use when turning an approved design, or a clear medium-sized task, 
 
 # Plan implementation
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Turn the approved design (or a clear request) into an implementation plan: the user's request/target, if given in the invocation.
 
 ## Process

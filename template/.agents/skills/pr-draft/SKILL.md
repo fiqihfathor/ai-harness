@@ -5,8 +5,6 @@ description: Recommend a pull-request title and description from the current bra
 
 # PR title & description recommender
 
-*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
-
 Analyze the branch and OUTPUT a ready-to-paste title + description —
 never create the PR yourself.
 

@@ -21,7 +21,7 @@ brainstorm ──► plan ──► implement ──► review
 
 - **Sized to the task**: simple tasks go straight to `implement`, clear
   medium ones start at `plan`, and only large or vague work needs the full flow.
-- **Karpathy-principled `CLAUDE.md` / `AGENTS.md`** — think before coding,
+- **Karpathy-principled `AGENTS.md`** (imported by `CLAUDE.md`) — think before coding,
   simplicity first, surgical changes, goal-driven execution.
 - **A disciplined workflow**: `brainstorm` → `plan` → `implement` → `review`,
   plus `diagnose` for existing bugs and `update-docs` for on-demand doc
