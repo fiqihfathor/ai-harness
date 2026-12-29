@@ -11,6 +11,7 @@ evaluations created", "tested with real usage scenarios").
 evals/
 ├── README.md          ← this file
 ├── cases/             ← one file per scenario
+├── fixtures/          ← optional setup.sh + check.sh per scenario
 │   ├── <skill>-<scenario>.md
 │   └── ...
 └── run-evals.sh       ← dispatcher: runs cases through an agent CLI
@@ -55,7 +56,20 @@ the harness skills installed, score the transcript against Must/Must-Not.
 Scoring is judgment-based by design — the behaviors are observable
 (wrote a file, asked before writing, cited file:line), not vibes.
 
-## Case inventory (11 cases — full skill coverage)
+## Scripted cases
+
+A case with a folder in `fixtures/<case>/` is scored by script: `setup.sh`
+builds the scratch repo, `check.sh` decides PASS or FAIL from the resulting
+files and transcript. Example with Claude Code:
+
+```sh
+AGENT_ARGS="--permission-mode acceptEdits --allowedTools Bash" \
+  ./run-evals.sh claude implement-resume
+```
+
+These call a real model, so they are run by hand, not in CI.
+
+## Case inventory
 
 | Case | Skill | What it guards |
 |------|-------|----------------|
@@ -69,14 +83,13 @@ Scoring is judgment-based by design — the behaviors are observable
 | update-docs-ask-first | update-docs | proposed diffs shown, nothing written without confirm |
 | init-idempotent | init | second run = no-op; scripts used, not hand-edited |
 | setup-existing-docs | setup | existing docs = source of truth; no silent overwrite |
-| implement-tdd-conditional | implement | TDD invoked only when constitution says so |
-| review-constitution | review | diff breaking constitution is a finding |
-| update-docs-ask-first | update-docs | proposed diffs shown, nothing written without confirm |
-| init-idempotent | init | second run = no-op; scripts used, not hand-edited |
-| setup-existing-docs | setup | existing docs = source of truth; no silent overwrite |
-| brainstorm-spec-quality | brainstorm | spec file written, self-reviewed, file confirmation asked |
 | tdd-red-first | tdd | failing test before implementation, red output shown |
 | implement-simple-task | implement | simple task skips plan demand, gate stays |
 | commit-mixed-tree | commit | atomic splits, drive-by flagged, commands-only output |
 | pr-draft-branch-templates | pr-draft | template matches target branch, no execution |
 | ask-harness-routing | ask-harness | correct skill named for the situation |
+| implement-resume | implement | resumes at first unticked step, records evidence (scripted) |
+| handoff-points-not-copies | handoff | references plan, keeps dead ends, leaks no secret (scripted) |
+| review-committed-branch | review | committed work reviewed, spec gap found (scripted) |
+| receive-review-wrong-comment | receive-review | wrong comment rejected with evidence |
+| retro-prefers-checks | retro | mechanical check proposed before prose |
