@@ -31,8 +31,8 @@ issues found".
 - Security issues
 - **Spec compliance:** find the matching file in `docs/specs/` and
   `docs/plans/` (by topic or branch name). Report what was asked for but is
-  missing, what was built but not asked for, and what differs. If there is no
-  spec, say so in one line and move on.
+  missing, what was built but not asked for, and what differs. If a
+  plan has no spec, use its "Goal" section. If there is neither, say so in one line and move on.
 - **Constitution compliance:** check the diff against `docs/constitution.md`
   (if present) — a change that is bug-free but breaks a stated project rule
   is a finding, not a style nit. Conflicts with an ADR count too.

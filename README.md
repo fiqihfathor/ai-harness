@@ -19,6 +19,8 @@ brainstorm ──► plan ──► implement ──► review
               (persisted across sessions)
 ```
 
+- **Sized to the task**: simple tasks go straight to `implement`, clear
+  medium ones start at `plan`, and only large or vague work needs the full flow.
 - **Karpathy-principled `CLAUDE.md` / `AGENTS.md`** — think before coding,
   simplicity first, surgical changes, goal-driven execution.
 - **A disciplined workflow**: `brainstorm` → `plan` → `implement` → `review`,
@@ -155,6 +157,13 @@ Portable (git-level, any agent — install with `hooks/install.sh`):
 | `no-destructive-bash` | pre-commit | blocks additions of `rm -rf /`, fork bombs, `curl \| sh` etc. to scripts |
 | `conventional-prefix` | commit-msg | requires `feat:`/`fix:`/`docs:` … commit prefixes |
 | `adr-immutability-nudge` | post-checkout | one-line reminder when a change touches `docs/adr/` |
+
+Check that they are active with `hooks/install.sh --check`. Each teammate has
+to install them once per clone.
+
+Local hooks can be skipped, so run the same checks in CI too: copy
+`hooks/ci/github-actions.example.yml` to `.github/workflows/`. It calls
+`hooks/ci/check-commits.sh`, which works in any CI system.
 
 Claude Code engine hooks (`.claude/hooks/`, automatic): secret-scan and
 destructive-bash guard on every tool call, edit logging, conditional

@@ -15,6 +15,9 @@
 # Tests: tests/hooks-test.sh in the ai-harness repo.
 set -euo pipefail
 
+# Set by hooks/ci/check-commits.sh to compare with a commit other than HEAD.
+BASE="${HARNESS_DIFF_BASE:-}"
+
 PATHS=(
   '*.sh'
   ':(top,exclude)hooks/pre-commit/no-destructive-bash.sh'
@@ -22,7 +25,7 @@ PATHS=(
 )
 
 # Fast check: if no staged .sh files exist, exit immediately
-if [[ -z "$(git diff --cached --name-only --diff-filter=ACMR -- "${PATHS[@]}")" ]]; then
+if [[ -z "$(git diff --cached ${BASE:+"$BASE"} --name-only --diff-filter=ACMR -- "${PATHS[@]}")" ]]; then
   exit 0
 fi
 
@@ -65,7 +68,7 @@ while IFS= read -r line; do
     fi
     cur_line=$((cur_line + 1))
   fi
-done < <(git diff --cached -U0 --no-color -- "${PATHS[@]}")
+done < <(git diff --cached ${BASE:+"$BASE"} -U0 --no-color -- "${PATHS[@]}")
 
 if [[ "$found" -ne 0 ]]; then
   echo "" >&2

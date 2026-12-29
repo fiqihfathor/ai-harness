@@ -60,6 +60,59 @@ try_commit ok      d3.sh 'curl -s https://x.test/f | sha256sum'
 try_commit ok      d4.sh '# never run rm -rf /'
 try_commit ok      d5.sh 'chmod -R 777 ./public/'
 
+# --- installer: --check, moved project, linked worktree --------------------
+installed() { ./hooks/install.sh --check >/dev/null 2>&1 && echo yes || echo no; }
+check yes "$(installed)" "--check after install"
+printf '#!/usr/bin/env bash\n# --- AI-HARNESS-GIT-HOOKS-START ---\n# old\n# --- AI-HARNESS-GIT-HOOKS-END ---\necho mine\n' >.git/hooks/pre-commit
+check no "$(installed)" "--check with an outdated dispatcher"
+./hooks/install.sh >/dev/null 2>&1
+check yes "$(installed)" "--check after updating in place"
+check 1 "$(grep -c '^echo mine$' .git/hooks/pre-commit)" "user hook content kept on update"
+./hooks/install.sh --uninstall >/dev/null
+check no "$(installed)" "--check after uninstall"
+check 1 "$(grep -c '^echo mine$' .git/hooks/pre-commit)" "user hook content kept on uninstall"
+rm .git/hooks/pre-commit
+
+git worktree add -q "$WORK/.git/wt" -b wt
+(cd "$WORK/.git/wt" && ./hooks/install.sh >/dev/null)
+check yes "$(installed)" "install from a linked worktree"
+(cd "$WORK/.git/wt" && echo x >w.txt && git add -A && git commit -qm "no prefix" >/dev/null 2>&1)
+check 1 $? "hooks run inside a linked worktree"
+git worktree remove --force "$WORK/.git/wt"
+
+MOVED="$(mktemp -d)"
+cp -R "$WORK/." "$MOVED/a b"
+mv "$MOVED/a b" "$MOVED/new place"
+(
+  cd "$MOVED/new place" || exit 9
+  mv hooks/commit-msg hooks/kept
+  echo x >m.txt && git add m.txt
+  git commit -qm "no prefix" 2>&1 | grep -q 'commit-msg checks skipped' || exit 8
+  mv hooks/kept hooks/commit-msg
+  echo y >m.txt && git add m.txt
+  git commit -qm "no prefix" >/dev/null 2>&1 && exit 7
+  exit 0
+)
+check 0 $? "moved project: hooks still run, missing scripts warn (8=no warning, 7=not run)"
+rm -rf "$MOVED"
+
+# --- CI range check ---------------------------------------------------------
+range() { hooks/ci/check-commits.sh "$1" >"$WORK/.git/out" 2>&1; echo $?; }
+base="$(git rev-parse HEAD)"
+echo 1 >r.txt; git add -A; git commit -qm "feat: fine"
+check 0 "$(range "$base")" "CI: clean commits"
+check 0 "$(git status --porcelain | wc -l | tr -d ' ')" "CI: working tree and index untouched"
+echo 'k = "AKIA''ABCDEFGHIJKLMNOP"' >s.py; git add -A; git commit -q --no-verify -m "feat: oops"
+git rm -q s.py; git commit -qm "fix: remove it"
+check 1 "$(range "$base")" "CI: secret added then removed"
+git reset -q --hard "$base"
+echo 2 >r.txt; git add -A; git commit -q --no-verify -m "no prefix"
+check 1 "$(range "$base")" "CI: bad message committed with --no-verify"
+git reset -q --hard "$base"
+echo 'rm -rf /' >x.sh; git add -A; git commit -q --no-verify -m "feat: x"
+check 1 "$(range "$base")" "CI: destructive script"
+git reset -q --hard "$base"
+
 # --- Claude Code bash guard ------------------------------------------------
 guard() { # guard <deny|allow> <command> [PATH override]
   local out got=allow

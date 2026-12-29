@@ -93,3 +93,4 @@ These call a real model, so they are run by hand, not in CI.
 | review-committed-branch | review | committed work reviewed, spec gap found (scripted) |
 | receive-review-wrong-comment | receive-review | wrong comment rejected with evidence |
 | retro-prefers-checks | retro | mechanical check proposed before prose |
+| plan-medium-task | plan | clear medium task planned without a spec, one approval |

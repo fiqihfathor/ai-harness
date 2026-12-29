@@ -1,0 +1,21 @@
+# Copy to .github/workflows/harness-checks.yml to run the harness commit checks
+# on every pull request, then make the check required in branch protection.
+name: harness-checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Secret scan, destructive shell, commit messages
+        run: bash hooks/ci/check-commits.sh "$BASE" HEAD
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
