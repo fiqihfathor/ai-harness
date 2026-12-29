@@ -39,8 +39,7 @@ is unfinished work: `implement` resumes it from the first unticked step.
 ## Harness layout
 
 - `.claude/` — Claude Code extras (hooks, subagents, slash UX)
-- `agents/skills/` — portable skills for any agent (Antigravity CLI, Codex, Cursor, OpenCode, etc.)
-- `agents/templates/docs/` — doc skeletons used by the `setup` skill (kept next to the portable skills so manual/global installs can reach them)
+- `.agents/skills/` — portable skills for any agent (Antigravity CLI, Codex, Cursor, OpenCode, etc.)
 - `hooks/` — portable git hooks: mechanical enforcement (secret scan, destructive-bash guard, conventional commits, ADR nudge) that runs regardless of which agent is driving
 - `docs/` — generated project standing record and per-task specs/plans
 

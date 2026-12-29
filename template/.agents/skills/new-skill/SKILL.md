@@ -20,14 +20,14 @@ Ask what's needed, then match it to the type whose job it actually is:
 
 | If the user wants... | Use | Why |
 |---|---|---|
-| A workflow step or reusable capability | **Skill** (`agents/skills/name/SKILL.md`, or your harness's skill/command directory) | Lazy-loaded — costs nothing in context until invoked; description-matched. |
-| Isolated context for a subtask (keep verbose output out of the main thread), or restricted tools/a different model for one job | **Subagent/agent profile** (your harness's subagent or custom-agent mechanism — e.g. `agents/agents/name/agent.md`) | Runs in its own fresh context; parent only sees the final result. |
+| A workflow step or reusable capability | **Skill** (`.agents/skills/name/SKILL.md`, or your harness's skill/command directory) | Lazy-loaded — costs nothing in context until invoked; description-matched. |
+| Isolated context for a subtask (keep verbose output out of the main thread), or restricted tools/a different model for one job | **Subagent/agent profile** (your harness's subagent or custom-agent mechanism — e.g. `.agents/agents/name/agent.md`) | Runs in its own fresh context; parent only sees the final result. |
 | Something enforced on *every* matching tool call, regardless of how the request is phrased | **Hook** (your harness's hook mechanism, or a git hook in `hooks/` — engine-agnostic) | The only deterministic, unconditional option — not subject to the model's judgment that turn. |
 
-If genuinely unsure, default to a **skill** in `agents/skills/` for maximum portability across different AI dev tools.
+If genuinely unsure, default to a **skill** in `.agents/skills/` for maximum portability across different AI dev tools.
 
 On Claude Code, also copy a new skill, unchanged, to `.claude/skills/name/` —
-Claude Code does not read `agents/skills/`. Subagents go in
+Claude Code does not read `.agents/skills/`. Subagents go in
 `.claude/agents/name.md`, hooks in `.claude/hooks/` plus an entry in
 `.claude/settings.json`.
 

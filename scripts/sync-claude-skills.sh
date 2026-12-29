@@ -6,7 +6,7 @@
 #   (no args)  regenerate template/.claude/skills/
 #   --check    change nothing; exit 1 if the two layers differ (used by CI)
 #
-# template/agents/skills/ is the single source of truth. Never edit
+# template/.agents/skills/ is the single source of truth. Never edit
 # template/.claude/skills/ by hand.
 #
 # `init` is left out on purpose: a project that has .claude/skills/ is already
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC="$ROOT/template/agents/skills"
+SRC="$ROOT/template/.agents/skills"
 DEST="$ROOT/template/.claude/skills"
 
 case "${1:-}" in

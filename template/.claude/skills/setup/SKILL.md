@@ -13,7 +13,11 @@ the `brainstorm` skill, which is task-scoped and run for every feature.
 
 ## Process
 
-1. **Locate the templates.** Read each skeleton in `agents/templates/docs/`:
+1. **Locate the templates.** They ship with the `init` skill, in
+   `resources/templates/docs/`. Look for the `init` folder next to this skill
+   first, then in `.agents/skills/`, then in your global skills directory. If
+   it isn't installed, say so and write the docs from the list below and step
+   2, without a skeleton. The set is:
    `constitution.md`, `project-overview.md`, `tech-stack.md`, `architecture.md`,
    `dev-guide.md`, `runbook.md`, `adr/README.md`,
    `adr/0001-record-architecture-decisions.md`.
