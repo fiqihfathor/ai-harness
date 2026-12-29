@@ -26,6 +26,11 @@ Ask what's needed, then match it to the type whose job it actually is:
 
 If genuinely unsure, default to a **skill** in `agents/skills/` for maximum portability across different AI dev tools.
 
+On Claude Code, also copy a new skill, unchanged, to `.claude/skills/name/` —
+Claude Code does not read `agents/skills/`. Subagents go in
+`.claude/agents/name.md`, hooks in `.claude/hooks/` plus an entry in
+`.claude/settings.json`.
+
 ## Step 2 — gather what it needs to do
 
 Ask (don't assume): what triggers it, what it should produce, whether it
@@ -56,7 +61,9 @@ read-only or needs write/Bash access.
   and say so explicitly in the prompt.
 - **If it's an engine hook:** follow your harness's hook contract (input
   format, deny semantics) exactly — test it with synthetic input before
-  wiring it into config. **If it's a git hook:** keep it POSIX-sh, exit
+  wiring it into config. On Claude Code: read `tool_input` from the JSON on
+  stdin; `PreToolUse` can deny via `permissionDecision`, `PostToolUse` cannot
+  block. **If it's a git hook:** keep it POSIX-sh, exit
   non-zero to block, and make it idempotent (see `hooks/` for patterns).
 
 ## Step 4 — verify before calling it done

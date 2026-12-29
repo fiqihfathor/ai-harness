@@ -34,8 +34,8 @@ Execute the approved plan: the user's request/target, if given in the invocation
    verification gate below ambiguous (whose output do you trust on conflict?).
    Pause at each checkpoint and confirm it's actually met (run the
    test/command — don't just assert it). When a checkpoint involves running
-   the test suite, delegate to your harness's subagent mechanism if available (or
-   run tests directly) to keep verbose test output manageable; treat its pass/fail report as the verification.
+   the test suite, delegate to your harness's subagent mechanism if available (on Claude
+   Code: the `test-runner` subagent; otherwise run tests directly) to keep verbose test output manageable; treat its pass/fail report as the verification.
 4. Keep changes surgical: modify only what's necessary, match existing style,
    don't refactor unrelated code (see the context file's principles — `AGENTS.md` or equivalent).
 5. If something doesn't match expectations mid-step, stop and report it

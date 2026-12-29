@@ -1,12 +1,15 @@
 ---
-description: Interview the user about this project and generate project-specific docs (overview, tech stack, architecture, runbook, constitution, ADR) plus fill CLAUDE.md placeholders. Use once when adopting the harness in a project, or to refresh docs later.
+name: setup
+description: Interview the user about this project and generate project-specific docs (overview, tech stack, architecture, runbook, constitution, ADR) plus fill the context file's placeholders. Use once when adopting the harness in a project, or to refresh docs later.
 ---
 
 # Project setup interview
 
+*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
+
 This skill bootstraps the project's standing documentation. It is project-scoped
 and one-shot (run once per project, or rarely to refresh) — distinct from
-`/brainstorm`, which is task-scoped and run for every feature.
+the `brainstorm` skill, which is task-scoped and run for every feature.
 
 ## Process
 
@@ -35,9 +38,9 @@ and one-shot (run once per project, or rarely to refresh) — distinct from
    - **Does this project follow TDD** (write a failing test before
      implementation code)? If yes, record it as an explicit engineering rule
      in `docs/constitution.md` (e.g. "All feature/bugfix work follows TDD —
-     see the `tdd` skill for the red-green-refactor loop."). `/implement`
-     checks this rule and invokes the `tdd` skill when present — if it's not
-     recorded, `/implement` won't assume TDD.
+     see the `tdd` skill for the red-green-refactor loop."). The `implement`
+     skill checks this rule and invokes the `tdd` skill when present — if it's not
+     recorded, the `implement` skill won't assume TDD.
    - Any decisions already made worth recording as ADRs beyond the seed ADR
 
    Don't ask about everything in one message — work through it conversationally.
@@ -48,7 +51,10 @@ and one-shot (run once per project, or rarely to refresh) — distinct from
    `TODO` is a correct, honest output; an invented fact is not.
 
 4. **Write the filled docs to the project's `docs/` directory** (create it if
-   missing), mirroring the templates' structure:
+   missing), mirroring the templates' structure. For `docs/tech-stack.md`,
+   fill the "Why this / alternatives rejected" column — a stack entry without
+   its reasoning is a fact nobody can challenge or learn from; if the reason
+   is unknown, say "reason lost" rather than inventing one.
    - `docs/constitution.md`
    - `docs/project-overview.md`
    - `docs/tech-stack.md`
@@ -59,18 +65,20 @@ and one-shot (run once per project, or rarely to refresh) — distinct from
    - `docs/adr/README.md`
    - `docs/adr/0001-record-architecture-decisions.md`
 
-5. **Fill `CLAUDE.md` placeholders** (project name, overview, build/test/lint/run
+5. **Fill the context file's placeholders** (`AGENTS.md`, plus other context files present in the repo, e.g. `CLAUDE.md`) (project name, overview, build/test/lint/run
    commands) based on the interview. Leave the working principles section as-is.
 
-6. **Reconcile `CLAUDE.md` with the actual docs layout**: the
-   "Project docs" list must reference the files that exist, by their
-   real names and paths. If the project keeps an equivalent under a
-   different name (e.g. `docs/ops.md` instead of `docs/runbook.md`),
-   reference the project's name and note the mapping. Remove references
-   to doc types the project deliberately doesn't have.
+6. **Reconcile the context file(s) with the actual docs layout**: the
+   "Project docs" list in AGENTS.md/CLAUDE.md must reference the files
+   that exist, by their real names and paths. If the project keeps an
+   equivalent under a different name (e.g. `docs/ops.md` instead of
+   `docs/runbook.md`), reference the project's name and note the mapping.
+   Remove references to doc types the project deliberately doesn't have.
+   If the context file was installed via `--merge`, edit only the harness
+   block's docs list, never the surrounding user content.
 
 7. **Report back**: what was created, and a short list of remaining `TODO`s the
-   user should fill in later (e.g. via `/update-docs` or by hand).
+   user should fill in later (e.g. via the `update-docs` skill or by hand).
 
 ## Notes
 
@@ -82,8 +90,10 @@ and one-shot (run once per project, or rarely to refresh) — distinct from
   to `<name>.bak` first. Never write a docs file that already has
   content without an explicit per-file decision.
 - Seed ADR numbering: check `docs/adr/` for existing numbered ADRs and
-  use the NEXT available number (e.g. if `0003-…` exists, the seed
-  becomes `0004-…`). Never hardcode `0001-` when the directory has ADRs.
-- This skill produces the project's first complete doc set; `/brainstorm` and
-  `/implement` keep it current afterward (see "Living docs" — they always ask
+  use the NEXT available number, at the repo's existing digit width
+  (3-digit `001-` and 4-digit `0001-` conventions both exist — follow the
+  repo, e.g. `0003-…` present → seed becomes `0004-…`; if the `init`
+  skill's scripts are available, `next-adr-number.sh` handles this).
+- This skill produces the project's first complete doc set; the `brainstorm` and
+  `implement` skills keep it current afterward (see "Living docs" — they always ask
   before editing).

@@ -1,15 +1,25 @@
 ---
-description: Execute an approved plan step by step, then check doc impact
-argument-hint: [plan to execute, if not already in context]
+name: implement
+description: Use when executing an approved plan step by step, then checking doc impact
 ---
 
-Execute the approved plan: $ARGUMENTS
+# Implement plan
+
+*On harnesses that expose skills as slash commands, this skill maps to one — invoke it by whatever name your harness uses.*
+
+Execute the approved plan: the user's request/target, if given in the invocation.
 
 ## Process
 
 1. If no plan is in context, check `docs/plans/` for a matching file before
-   asking — it may have survived from an earlier session. If none exists, run
-   `/plan` first; don't implement an unplanned change.
+   asking — it may have survived from an earlier session. If none exists,
+   run the `plan` skill first; don't implement an unplanned change.
+   **Exception — simple tasks:** when the task sizing rule (see AGENTS.md
+   "Task sizing") says skip upstream — scope clear in 1-2 sentences, one
+   area, no design choice, small blast radius — accept the task description
+   directly and proceed without demanding a plan file. Everything else in
+   this skill (verification gate, doc-impact check, surgical changes)
+   applies unchanged.
 2. **Check for TDD before starting.** Read `docs/constitution.md`. If it
    specifies TDD (or the user has otherwise asked for it this session),
    invoke the `tdd` skill and follow its red-green-refactor loop for each
@@ -18,17 +28,16 @@ Execute the approved plan: $ARGUMENTS
 3. Work through the plan's steps **in order, sequentially, by default** —
    even if some are marked independent in the plan's "Parallelizable steps"
    section. If there are several and the user wants them done concurrently,
-   mention the option and dispatch each as a separate subagent via the Agent
-   tool (or Workflow tool for many) — but don't do this automatically; shared
-   state is easy to get wrong, and silent parallel execution makes the
+   mention the option and dispatch each using your harness's subagent mechanism
+   if available; otherwise do it inline sequentially — but don't do this automatically;
+   shared state is easy to get wrong, and silent parallel execution makes the
    verification gate below ambiguous (whose output do you trust on conflict?).
    Pause at each checkpoint and confirm it's actually met (run the
    test/command — don't just assert it). When a checkpoint involves running
-   the test suite, delegate to the `test-runner` subagent to keep verbose test
-   output out of the main context; treat its pass/fail report as the
-   verification.
+   the test suite, delegate to your harness's subagent mechanism if available (on Claude
+   Code: the `test-runner` subagent; otherwise run tests directly) to keep verbose test output manageable; treat its pass/fail report as the verification.
 4. Keep changes surgical: modify only what's necessary, match existing style,
-   don't refactor unrelated code (see `CLAUDE.md` principles).
+   don't refactor unrelated code (see the context file's principles — `AGENTS.md` or equivalent).
 5. If something doesn't match expectations mid-step, stop and report it
    rather than improvising past it silently.
 6. **Doc-impact check (end of implementation):** review what changed. If it
@@ -39,7 +48,13 @@ Execute the approved plan: $ARGUMENTS
    don't rewrite other sections' content). If a change conflicts with
    `docs/constitution.md` or an existing ADR, surface that as a conflict
    requiring a decision (typically a new superseding ADR), not a routine edit.
-7. Once the plan is fully done and verified, update the plan file's
+7. **Feedback loop (self-check before reporting done).** Reread the plan's
+   checkpoints against what actually ran this session. For each step, state
+   the evidence in one line (command + result). Any step whose evidence is
+   missing or paraphrased-from-expectation is NOT done — either run it now or
+   report it explicitly as unfinished. This closes the loop between "the plan
+   said" and "the run showed": they must agree before you claim completion.
+8. Once the plan is fully done and verified, update the plan file's
    **Status** to `Done` and the matching spec's **Status** to `Implemented` —
    otherwise they'd read as perpetually pending to anyone looking later.
 
